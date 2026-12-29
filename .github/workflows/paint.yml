@@ -1,0 +1,18 @@
+name: paint
+on:
+  push:
+    branches: ['paint/**']
+permissions:
+  contents: read
+jobs:
+  paint:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - shell: bash
+        run: |
+          cmake -B build -DLP_TOOLS=ON -DLP_FORMATS=VST3 && cmake --build build --config Release --target paint_bench --parallel 4 | tail -3
+          "$(find build -name 'paint_bench.exe' | head -1)" | tee paint.txt

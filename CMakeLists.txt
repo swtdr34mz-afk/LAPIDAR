@@ -105,7 +105,7 @@ if(LP_TOOLS)
         JUCE_USE_XRANDR=0 JUCE_USE_XINERAMA=0 JUCE_USE_XSHM=0 JUCE_USE_XRENDER=0 JUCE_USE_XCURSOR=0
         JUCE_MODAL_LOOPS_PERMITTED=1)
     juce_add_binary_data(LPToolData SOURCES ${LP_DATA})
-    foreach(t lp_test)
+    foreach(t lp_test paint_bench)
         juce_add_console_app(${t} PRODUCT_NAME "${t}")
         target_sources(${t} PRIVATE tools/${t}.cpp ${LP_SOURCES})
         target_include_directories(${t} PRIVATE ${LP_INCLUDES})
