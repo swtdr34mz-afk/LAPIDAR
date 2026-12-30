@@ -164,7 +164,7 @@ p=G(bx,GC[1]-8,ZS+.24); RB=.235; pr=[(.004,-.86),(.09,-.855),(.17,-.83),(.215,-.
 turn(pr,STEEL,p[0],p[1],ZS+.045+RB,96,None,(-pi/2,0,-GA),name='bar',sharp=50)
 turn([(.12,0),(.105,-.02),(.03,-.022)],STEEL,p[0],p[1]-.86,ZS+.045+RB,40,None,(pi/2,0,-GA),name='barend')
 # ================================================================ the jukebox: titles and keys
-CARDS=[('SUNDAY DRIVE','two step'),('SLOW LANE','slow swing'),('BOARDWALK','island strum'),('LAST WALTZ','waltz'),('MOTEL RUMBA','rumba'),('TWO STRAWS','ballad')]; ON=5; JX0,JW,JY=467.,134.,(416,492); KYJ=(504,546); JZ=WZ+.30
+CARDS=[('SUNDAY DRIVE','easy hula'),('SLOW LANE','doo wop'),('BOARDWALK','bossa nova'),('LAST WALTZ','waltz'),('POOLSIDE','cha cha'),('TWO STRAWS','ballad')]; ON=5; JX0,JW,JY=467.,134.,(416,492); KYJ=(504,546); JZ=WZ+.30
 def jukebox():
     x0,x1=460,1278; a,b=U(x0,406,JZ),U(x1,555,JZ); w,h=b[0]-a[0],a[1]-b[1]; c=((a[0]+b[0])/2,(a[1]+b[1])/2)
     o=flat([rrect(-w/2,-h/2,w/2,h/2,.20)],.30,.05,CHER,'jukebox',seg=6); o.location=(*c,JZ-.15); o=flat([rrect(-w/2-.02,-h/2-.02,w/2+.02,h/2+.02,.22),rrect(-w/2+.055,-h/2+.055,w/2-.055,h/2-.055,.15)[::-1]],.14,.045,CHROME,'jrim',seg=6); o.location=(*c,JZ-.03)
@@ -217,6 +217,7 @@ for i,(n_,v) in enumerate(KNOBS): dial(i,KX[i],KY0,v)
 # ================================================================ below: switches, the window with the sound's name, buttons
 def plate(x0,y0,x1,y1,items,lines=()): band(y0,y1,items,x0,x1,lines)
 def toggle(px,py,ang,sideways=0.):
+    return      # (the switches are drawn by the plugin: common/SwtdToggle.h)
     x,y,_=U(px,py,EZ); turn([(.205,.022),(.205,.034),(.185,.040),(.150,.040)],CHROMEW,x,y,EZ,48); turn([(.165,.03),(.165,.105),(.150,.120),(.105,.122)],NICKEL,x,y,EZ,6,None,(0,0,rnd.uniform(0,1)),None,'nut',20); turn([(.105,.05),(.105,.170),(.092,.185),(.070,.188),(.060,.15)],CHROMEW,x,y,EZ,40); turn([(.066,.0),(.002,.001)],VOID,x,y,EZ+.165,24)
     t=math.radians(ang); d=Vector((math.sin(sideways)*math.sin(t),math.cos(sideways)*math.sin(t),math.cos(t))); e=d.to_track_quat('Z','Y').to_euler(); turn([(.034,.05),(.036,.16),(.044,.30),(.058,.44),(.070,.52),(.074,.575),(.066,.625),(.044,.658),(.002,.668)],NICKEL,x,y,EZ+.03,40,None,e)
 LY=(806,924)
