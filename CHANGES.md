@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+- Windows: the window needs less processor while knobs move <!-- no-announce -->
 
 ## 1.2
 - A second face: 60s, a drive-in at dusk with a tail fin and a milkshake. A clean, full steel guitar with a big chamber, six rhythms and seven scales of its own, and three sounds: DRIVE-IN, TWO STRAWS and TAIL LIGHTS
