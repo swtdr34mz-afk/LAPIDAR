@@ -3,6 +3,7 @@
 /* A steel guitar on the counter of a beach bar, a neon sign above it, a box with six rhythms, an amp of bamboo and green pearl. The bar of steel lies where the note is and slides with it, the
  * strings behind it swing, the sign burns brighter with the sound. All of it is a rendered 3D model (tools/design): one picture at rest, pieces of a second one with the lights on, and what moves by itself. */
 #pragma once
+#include "../common/SwtdPicture.h"
 #include "SwtdToggle.h"
 #include "PluginProcessor.h"
 #include "Pictures.h"
@@ -103,5 +104,6 @@ private:
     std::unique_ptr<swtd::Tips> tips; std::unique_ptr<swtd::ValueEntry> values; std::unique_ptr<welcome::Card> card;
     double wanted() const;
     LapProcessor &proc; bool ready = false; double nearBefore = 0;
+    swtd::SoftWindow softWindow { *this };      /* Windows: drawn in software (SwtdPicture.h) */
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(LapEditor)
 };
