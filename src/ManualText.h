@@ -42,6 +42,7 @@ static const swtd::ManLine kManual[] = {
     { 'R', "Double click", "On a knob: its first value. Ctrl or Cmd and a click: type a value." },
     { 'R', "A click on BAR, BAND or AMP", "Brings that part closer." },
     { 'R', "Your sounds", "INIT goes back to the first sound of the side you are on: DRIVE-IN on 60s, INIT on DIRTY. SAVE keeps yours in Documents/swtdr34mz/LAPIDAR/Presets. They stay through every update." },
+    { 'R', "TUNING (A4)", "440 Hz is the standard. Click ? and then Tuning for 432 Hz or any other concert pitch from 400 to 480 Hz. It's saved with your project. While M1CR0 or another MTS-ESP master runs, the master sets the tuning." },
     { 'P', "LAPIDAR by swtdr34mz.", "" },
     { 0, nullptr, nullptr }
 };
