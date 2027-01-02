@@ -84,7 +84,9 @@ public:
     juce::AudioProcessorValueTreeState apvts;
 private:
     struct Left { bool been = false; int program = 0; juce::String user; float v[lpp::NPARAM] {}; } left[2];
+public:
     swtd::Tuning tuning;                                                /* M1CR0 or another MTS-ESP master sets the scale */
+private:
     static juce::AudioProcessorValueTreeState::ParameterLayout layout();
     void handle(const juce::MidiMessage &); void more(); void controls();
     bool made = false; ss::Guard guard; int asleep = 1 << 20;

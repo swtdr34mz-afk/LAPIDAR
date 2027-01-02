@@ -109,12 +109,12 @@ void LapProcessor::dress(int style)
 }
 void LapProcessor::getStateInformation(juce::MemoryBlock &dest)
 {
-    auto st = apvts.copyState(); st.setProperty("uiScale", uiScale, nullptr); st.setProperty("program", program.load(), nullptr); st.setProperty("user", userName(), nullptr); midiLearn.save(st, *this);
+    auto st = apvts.copyState(); st.setProperty("uiScale", uiScale, nullptr); st.setProperty("program", program.load(), nullptr); st.setProperty("user", userName(), nullptr); midiLearn.save(st, *this); tuning.save(st);
     if (auto x = st.createXml()) copyXmlToBinary(*x, dest);
 }
 void LapProcessor::setStateInformation(const void *data, int size)
 {
-    if (auto x = getXmlFromBinary(data, size)) if (x->hasTagName(apvts.state.getType())) { auto t = juce::ValueTree::fromXml(*x); uiScale = (double)t.getProperty("uiScale", 0.0); program = juce::jlimit(0, getNumPrograms() - 1, (int)t.getProperty("program", 0)); setUserName(t.getProperty("user", "").toString()); midiLearn.load(t, *this);
+    if (auto x = getXmlFromBinary(data, size)) if (x->hasTagName(apvts.state.getType())) { auto t = juce::ValueTree::fromXml(*x); uiScale = (double)t.getProperty("uiScale", 0.0); program = juce::jlimit(0, getNumPrograms() - 1, (int)t.getProperty("program", 0)); setUserName(t.getProperty("user", "").toString()); midiLearn.load(t, *this); tuning.load(t);
         /* a song from before STYLE: it was made on the beach. What it does not know is as it was then, not as a new LAPIDAR begins */
         for (int p = 0; p < NPARAM; p++) if (!t.getChildWithProperty("id", DEF[p].id).isValid()) { juce::ValueTree c("PARAM"); c.setProperty("id", DEF[p].id, nullptr); c.setProperty("value", DEF[p].def, nullptr); t.appendChild(c, nullptr); }
         apvts.replaceState(t); }
